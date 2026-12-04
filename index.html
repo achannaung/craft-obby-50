@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CRAFT OBBY 50 — Ultimate Blocky 3D Parkour</title>
+  <title>CRAFT OBBY 100 — Ultimate Blocky 3D Parkour</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,6 +158,11 @@
   <!-- 3D Three.js Canvas -->
   <div id="canvas-container"></div>
 
+  <!-- NOAH watermark -->
+  <div class="fixed right-3 z-10 pointer-events-none select-none" style="top:74px">
+    <span class="pixel-font text-white/40 text-sm sm:text-base font-bold tracking-[0.3em]" style="text-shadow:0 1px 4px rgba(0,0,0,.5)">NOAH</span>
+  </div>
+
   <!-- ==================== TOP HUD BAR ==================== -->
   <div class="fixed top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
 
@@ -167,7 +172,7 @@
         <span class="text-lg">🚩</span>
         <div>
           <div class="text-[9px] uppercase tracking-wider text-emerald-300 font-bold leading-none">STAGE</div>
-          <div id="hud-stage" class="pixel-font text-xs sm:text-sm font-bold leading-tight">1 / 50</div>
+          <div id="hud-stage" class="pixel-font text-xs sm:text-sm font-bold leading-tight">1 / 100</div>
         </div>
       </div>
 
@@ -207,7 +212,7 @@
         class="hud-box hover:bg-fuchsia-900/80 text-fuchsia-200 rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 transition active:scale-95">
         <span>🛍️</span> <span class="hidden sm:inline">Shop</span>
       </button>
-      <button onclick="openStageModal()" title="50 Stages Map"
+      <button onclick="openStageModal()" title="100 Stages Map"
         class="hud-box hover:bg-emerald-900/80 text-emerald-200 rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 transition active:scale-95">
         <span>🗺️</span> <span class="hidden sm:inline">Map</span>
       </button>
@@ -218,10 +223,6 @@
       <button id="btn-cam-toggle" onclick="toggleCameraView()" title="Toggle 1st / 3rd Person Camera (V)"
         class="hud-box hover:bg-sky-900/80 text-sky-200 rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 transition active:scale-95">
         <span>👁️</span> <span id="cam-label" class="hidden md:inline">3rd</span>
-      </button>
-      <button onclick="openLiveModal()" title="TikTok Live Interactive Mode"
-        class="hud-box hover:bg-rose-900/80 text-rose-200 rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 transition active:scale-95">
-        <span>📡</span> <span class="hidden md:inline">Live</span>
       </button>
       <button onclick="skipOneStage()" title="Skip to Next Stage"
         class="hud-box hover:bg-amber-900/80 text-amber-200 rounded-xl px-2.5 py-1.5 text-xs font-bold flex items-center gap-1 transition active:scale-95">
@@ -247,7 +248,7 @@
     <span class="px-3 py-1 rounded-full bg-slate-900/85 border-2 border-amber-300 text-amber-200 text-[11px] font-black">⏸ PAUSED</span>
   </div>
 
-  <!-- 50-Stage Overall Progress Bar + Active Effect Banner -->
+  <!-- 100-Stage Overall Progress Bar + Active Effect Banner -->
   <div class="fixed top-[58px] sm:top-[56px] left-1/2 -translate-x-1/2 z-10 w-[min(92vw,390px)] flex flex-col items-center gap-1 pointer-events-none">
     <div class="w-full h-2.5 bg-slate-950/75 rounded-full border-2 border-white/30 overflow-hidden backdrop-blur-sm">
       <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 transition-all duration-300 rounded-full" style="width: 2%"></div>
@@ -298,13 +299,13 @@
   <div id="start-overlay" class="fixed inset-0 z-40 bg-slate-950/72 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-lg bg-gradient-to-b from-slate-900 to-slate-950 border-4 border-emerald-400/75 rounded-3xl p-6 text-center shadow-2xl">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-2.5">
-        🧱 50 Stages • Skins &amp; Pets • 360° Joystick
+        🧱 100 Stages • Skins &amp; Pets • 360° Joystick
       </div>
       <h1 class="pixel-font text-3xl sm:text-4xl font-bold text-white drop-shadow mb-2">
-        CRAFT <span class="text-emerald-400">OBBY</span> 50
+        CRAFT <span class="text-emerald-400">OBBY</span> 100
       </h1>
       <p id="start-subtitle" class="text-xs sm:text-sm text-slate-300 mb-4">
-        Jump through 50 Minecraft-style puzzles across 5 biomes! Drag the left joystick to move &amp; tap right JUMP anytime!
+        Jump through 100 Minecraft-style puzzles across 10 biomes — Part 2 (Stages 51–100) is here! Drag the left joystick to move &amp; tap right JUMP anytime!
       </p>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-left mb-5">
@@ -335,8 +336,9 @@
       </div>
 
       <button id="start-play-btn" onclick="startGame()" class="craft-btn w-full py-3.5 rounded-2xl text-white pixel-font text-lg font-bold tracking-wide uppercase">
-        ▶ PLAY 50 STAGES!
+        ▶ PLAY 100 STAGES!
       </button>
+      <div class="mt-4 text-[11px] text-slate-400 font-bold tracking-wide">Noah ©️ 2026</div>
       <div id="saved-progress-note" class="hidden mt-2 text-[11px] text-emerald-300 font-bold"></div>
     </div>
   </div>
@@ -372,12 +374,12 @@
     </div>
   </div>
 
-  <!-- ==================== 50-STAGE MAP MODAL ==================== -->
+  <!-- ==================== 100-STAGE MAP MODAL ==================== -->
   <div id="stage-modal" class="hidden fixed inset-0 z-50 bg-slate-950/82 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-2xl max-h-[88vh] bg-slate-900 border-4 border-white/25 rounded-3xl p-5 flex flex-col shadow-2xl">
       <div class="flex items-center justify-between mb-3">
         <div>
-          <h2 class="pixel-font text-xl text-emerald-400 font-bold">🗺️ 50 STAGE MAP</h2>
+          <h2 class="pixel-font text-xl text-emerald-400 font-bold">🗺️ 100 STAGE MAP</h2>
           <p class="text-xs text-slate-300">Jump to any stage anytime to explore or practice! ⭐ = your best clear rating.</p>
         </div>
         <button onclick="closeStageModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/80 text-white font-black text-lg transition">✕</button>
@@ -393,62 +395,6 @@
           Back to Game
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- ==================== TIKTOK LIVE INTERACTIVE MODAL ==================== -->
-  <div id="live-modal" class="hidden fixed inset-0 z-50 bg-slate-950/82 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border-4 border-rose-500/70 rounded-3xl p-5 shadow-2xl">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h2 class="pixel-font text-lg text-rose-400 font-bold">📡 TIKTOK LIVE MODE</h2>
-          <p class="text-xs text-slate-300">Let viewers help or prank you via TikFinity WebSocket!</p>
-        </div>
-        <button onclick="closeLiveModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-rose-500 text-white font-black transition">✕</button>
-      </div>
-
-      <!-- TikFinity WebSocket Connection -->
-      <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3 mb-3">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-extrabold text-cyan-300 uppercase">🔌 TikFinity WebSocket</span>
-          <span id="ws-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Disconnected</span>
-        </div>
-        <div class="flex gap-2">
-          <input id="ws-url-input" type="text" value="ws://localhost:21213/"
-            class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-400" />
-          <button id="ws-connect-btn" onclick="toggleTikTokWS()"
-            class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
-            Connect
-          </button>
-        </div>
-      </div>
-
-      <!-- Viewer Action Triggers (Test Simulator) -->
-      <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3 mb-3">
-        <div class="text-[11px] font-extrabold text-amber-300 uppercase mb-2">⚡ Test Viewer Actions</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="triggerLiveAction('boost', 'viewer_mgmg')"
-            class="py-2 px-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-xs font-bold text-emerald-200 transition active:scale-95">
-            💬 "boost" (Speed+Moon)
-          </button>
-          <button onclick="triggerLiveAction('slime', 'rose_fan')"
-            class="py-2 px-2 rounded-xl bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/50 text-xs font-bold text-lime-200 transition active:scale-95">
-            🌹 Rose (Safety Slime)
-          </button>
-          <button onclick="triggerLiveAction('ice', 'prankster_99')"
-            class="py-2 px-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-xs font-bold text-sky-200 transition active:scale-95">
-            🧊 Ice Gift (Slippery!)
-          </button>
-          <button onclick="triggerLiveAction('gems', 'diamond_king')"
-            class="py-2 px-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-xs font-bold text-amber-200 transition active:scale-95">
-            💎 Mega (+10 Gems)
-          </button>
-        </div>
-      </div>
-
-      <button onclick="closeLiveModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black transition">
-        Close &amp; Play
-      </button>
     </div>
   </div>
 
@@ -493,9 +439,9 @@
   <div id="victory-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/82 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-gradient-to-b from-indigo-950 to-slate-950 border-4 border-cyan-400 rounded-3xl p-6 text-center shadow-2xl">
       <div class="text-6xl mb-2 animate-bounce">👑💎</div>
-      <h2 class="pixel-font text-2xl sm:text-3xl font-bold text-cyan-300 mb-1">50 STAGES CLEARED!</h2>
+      <h2 class="pixel-font text-2xl sm:text-3xl font-bold text-cyan-300 mb-1">100 STAGES CLEARED!</h2>
       <p class="text-xs sm:text-sm text-slate-200 mb-4">
-        Incredible! You conquered all 5 biomes and earned +25 Bonus Gems!
+        Incredible! You conquered all 10 biomes and earned +25 Bonus Gems!
       </p>
 
       <div class="grid grid-cols-3 gap-2 mb-4">
@@ -523,7 +469,7 @@
     /* =========================================================================
        1. CONFIGURATION, CATALOGS (SKINS & PETS) & AUTO-SAVE STATE
        ========================================================================= */
-    const TOTAL_STAGES = 50;
+    const TOTAL_STAGES = 100;
     const SAVE_KEY = 'craft_obby_50_save_v2';
 
     const BIOMES = [
@@ -531,7 +477,12 @@
       { id: 1, name: 'Oak Forest',   icon: '🌲', range: [11, 20], sky: 0x52b788, fog: 0x84d2a7, block: 'plank', accent: 'leaves', melody: [440, 523, 659, 523, 698, 659, 587, 523] },
       { id: 2, name: 'Sandy Desert', icon: '🏜️', range: [21, 30], sky: 0xfdba74, fog: 0xfed7aa, block: 'sand',  accent: 'sandstone', melody: [440, 466, 554, 659, 554, 466, 440, 392] },
       { id: 3, name: 'Arctic Ice',   icon: '❄️', range: [31, 40], sky: 0xbae6fd, fog: 0xe0f2fe, block: 'snow',  accent: 'ice', melody: [659, 784, 988, 1046, 988, 784, 659, 587] },
-      { id: 4, name: 'Nether Peak',  icon: '🌋', range: [41, 50], sky: 0x3b0a0a, fog: 0x5c1111, block: 'nether', accent: 'obsidian', melody: [220, 261, 293, 311, 293, 261, 220, 196] }
+      { id: 4, name: 'Nether Peak',  icon: '🌋', range: [41, 50], sky: 0x3b0a0a, fog: 0x5c1111, block: 'nether', accent: 'obsidian', melody: [220, 261, 293, 311, 293, 261, 220, 196] },
+      { id: 5, name: 'Candy Clouds', icon: '🍭', range: [51, 60], sky: 0xf9a8d4, fog: 0xfbcfe8, block: 'snow',  accent: 'sandstone', melody: [784, 880, 1046, 880, 988, 1046, 880, 784] },
+      { id: 6, name: 'Ocean Depths', icon: '🌊', range: [61, 70], sky: 0x1e40af, fog: 0x2563eb, block: 'ice',   accent: 'stone', melody: [392, 440, 523, 587, 523, 440, 392, 330] },
+      { id: 7, name: 'Sunset Canyon', icon: '🌇', range: [71, 80], sky: 0xfb923c, fog: 0xfda4af, block: 'sandstone', accent: 'nether', melody: [466, 523, 622, 698, 622, 523, 466, 415] },
+      { id: 8, name: 'Crystal Cave', icon: '🔮', range: [81, 90], sky: 0x2e1065, fog: 0x4c1d95, block: 'obsidian', accent: 'diamond', melody: [880, 1046, 1318, 1568, 1318, 1046, 880, 784] },
+      { id: 9, name: 'Rainbow Summit', icon: '🌈', range: [91, 100], sky: 0xa5b4fc, fog: 0xc7d2fe, block: 'emerald', accent: 'gold', melody: [523, 587, 659, 784, 880, 784, 1046, 880] }
     ];
 
     const SKINS = [
@@ -580,9 +531,7 @@
       stageEnteredAt: 0,
       failsAtStageStart: 0,
       joySize: 'M',
-      joySens: 1.0,
-      ws: null,
-      wsConnected: false
+      joySens: 1.0
     };
 
     function loadSavedProgress() {
@@ -841,7 +790,7 @@
     }
 
     /* =========================================================================
-       3. UI HELPERS, MODALS (SHOP, MAP, TIKTOK LIVE, SETTINGS) & PAUSE
+       3. UI HELPERS, MODALS (SHOP, MAP, SETTINGS) & PAUSE
        ========================================================================= */
     function showToast(text, styleClass = 'bg-emerald-500 border-white text-white') {
       const layer = document.getElementById('toast-layer');
@@ -888,7 +837,7 @@
       if (bar) {
         let html = '';
         if (gameState.moonTimer > 0) html += `<span class="px-2 py-0.5 rounded-full bg-purple-600/90 border border-purple-200 text-[10px] font-black text-white">🌙 MOON JUMP ${Math.ceil(gameState.moonTimer)}s</span>`;
-        if (gameState.speedBoostTimer > 0) html += `<span class="px-2 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-200 text-[10px] font-black text-white">⚡ LIVE BOOST ${Math.ceil(gameState.speedBoostTimer)}s</span>`;
+        if (gameState.speedBoostTimer > 0) html += `<span class="px-2 py-0.5 rounded-full bg-emerald-600/90 border border-emerald-200 text-[10px] font-black text-white">⚡ SPEED BOOST ${Math.ceil(gameState.speedBoostTimer)}s</span>`;
         if (gameState.globalIceTimer > 0) html += `<span class="px-2 py-0.5 rounded-full bg-sky-500/90 border border-white text-[10px] font-black text-slate-950">🧊 SLIPPERY ICE ${Math.ceil(gameState.globalIceTimer)}s</span>`;
         if (bar._lastHtml !== html) { bar.innerHTML = html; bar._lastHtml = html; }
       }
@@ -1002,7 +951,7 @@
       renderShop();
     }
 
-    // --- 50 Stage Map Modal (now shows ⭐ best rating + best time) ---
+    // --- 100 Stage Map Modal (now shows ⭐ best rating + best time) ---
     function openStageModal() {
       setPaused(true);
       const containerEl = document.getElementById('stage-grid-container');
@@ -1011,7 +960,7 @@
       BIOMES.forEach(biome => {
         const section = document.createElement('div');
         section.className = 'bg-white/5 border border-white/10 rounded-2xl p-3';
-        section.innerHTML = `<div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-white">${biome.icon} ${biome.name}</span><span class="text-[10px] font-bold text-slate-400">Stages ${biome.range[0]}–${biome.range[1]}</span></div>`;
+        section.innerHTML = `<div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-white">${biome.icon} ${biome.name}${biome.id >= 5 ? ' <span class="px-1.5 py-0.5 rounded-md bg-fuchsia-500/25 border border-fuchsia-300/50 text-fuchsia-200 text-[9px] font-black align-middle">PART 2</span>' : ''}</span><span class="text-[10px] font-bold text-slate-400">Stages ${biome.range[0]}–${biome.range[1]}</span></div>`;
 
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-5 sm:grid-cols-10 gap-1.5';
@@ -1084,92 +1033,6 @@
       gameState.joySens = Math.max(0.6, Math.min(1.6, parseFloat(v) || 1));
       saveProgress();
       refreshSettingsUI();
-    }
-
-    // --- TikTok Live Modal & WebSocket ---
-    function openLiveModal() {
-      setPaused(true);
-      document.getElementById('live-modal').classList.remove('hidden');
-    }
-    function closeLiveModal() {
-      document.getElementById('live-modal').classList.add('hidden');
-      setPaused(false);
-    }
-
-    function toggleTikTokWS() {
-      const pill = document.getElementById('ws-status');
-      const btn = document.getElementById('ws-connect-btn');
-      if (gameState.ws && gameState.wsConnected) {
-        gameState.ws.close();
-        return;
-      }
-      const url = document.getElementById('ws-url-input').value.trim();
-      if (!url) return;
-      try {
-        const ws = new WebSocket(url);
-        gameState.ws = ws;
-        ws.onopen = () => {
-          gameState.wsConnected = true;
-          pill.textContent = 'Connected';
-          pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
-          btn.textContent = 'Disconnect';
-          showToast('📡 TikTok Live Connected!', 'bg-emerald-600 border-white text-white');
-        };
-        ws.onmessage = (evt) => {
-          try {
-            const msg = JSON.parse(evt.data);
-            const data = msg.data || {};
-            const user = data.uniqueId || data.nickname || 'viewer';
-            if (msg.event === 'chat') {
-              const txt = (data.comment || '').toLowerCase();
-              if (txt.includes('boost') || txt.includes('jump') || txt.includes('speed')) {
-                triggerLiveAction('boost', user);
-              }
-            } else if (msg.event === 'gift') {
-              if (data.giftType === 1 && !data.repeatEnd) return;
-              const gName = (data.giftName || '').toLowerCase();
-              const cost = (data.diamondCount || 1) * (data.repeatCount || 1);
-              if (cost >= 100 || gName.includes('lion') || gName.includes('galaxy')) triggerLiveAction('gems', user);
-              else if (gName.includes('ice') || gName.includes('doughnut')) triggerLiveAction('ice', user);
-              else triggerLiveAction('slime', user);
-            }
-          } catch (e) {}
-        };
-        ws.onclose = () => {
-          gameState.wsConnected = false;
-          gameState.ws = null;
-          pill.textContent = 'Disconnected';
-          pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
-          btn.textContent = 'Connect';
-        };
-      } catch (e) {}
-    }
-
-    function triggerLiveAction(type, username) {
-      if (!gameState.ready || !player.pos) return;
-      if (type === 'boost') {
-        gameState.speedBoostTimer = 8;
-        gameState.moonTimer = Math.max(gameState.moonTimer, 8);
-        playSound('moon');
-        showToast(`⚡ @${username} gave SUPER BOOST!`, 'bg-emerald-500 border-white text-white');
-      } else if (type === 'slime') {
-        const b = addBlock(player.pos.x, player.pos.y - 0.3, player.pos.z, 5.2, 1.0, 5.2, 'slime');
-        b.tempExpiresAt = performance.now() + 9000;
-        playSound('slime');
-        spawnVoxelParticles(player.pos, 0x84cc16, 14, 6);
-        showToast(`🌹 @${username} dropped a SAFETY SLIME!`, 'bg-lime-500 border-white text-slate-950');
-      } else if (type === 'ice') {
-        gameState.globalIceTimer = 10;
-        playSound('button');
-        showToast(`🧊 @${username} froze the floor! SLIPPERY!`, 'bg-sky-400 border-white text-slate-950');
-      } else if (type === 'gems') {
-        gameState.gems += 10;
-        saveProgress();
-        playSound('checkpoint');
-        spawnVoxelParticles(player.pos, 0x22d3ee, 20, 7);
-        showToast(`💎 @${username} gifted +10 BONUS GEMS!`, 'bg-amber-400 border-white text-slate-950');
-      }
-      updateHUD();
     }
 
     /* =========================================================================
@@ -1482,7 +1345,7 @@
     }
 
     /* =========================================================================
-       6. 50-STAGE MINECRAFT PARKOUR OBBY GENERATOR
+       6. 100-STAGE MINECRAFT PARKOUR OBBY GENERATOR
        ========================================================================= */
     const blocks = [];
     const checkpoints = [];
@@ -1569,7 +1432,7 @@
       crown.scale.set(2.8, 2.2, 2.8); crown.position.set(x, y + 3.8, z); scene.add(crown);
     }
 
-    function build50StageObby() {
+    function build100StageObby() {
       let curX = 0, curY = 0, curZ = 0;
 
       addCheckpointPad(1, curX, curY, curZ);
@@ -2303,7 +2166,7 @@
        9. KEYBOARD, MULTI-TOUCH 360° JOYSTICK, JUMP & CAMERA CONTROLS
        ========================================================================= */
     window.addEventListener('keydown', (e) => {
-      // Don't hijack typing in inputs (e.g. the TikTok WS URL field):
+      // Don't hijack typing in inputs (e.g. a text field):
       // pressing "v" or Space there must not drive the game.
       const tag = e.target && e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -2492,7 +2355,7 @@
 
       initBlockMaterials();
       buildBlockyCharacter();
-      build50StageObby();
+      build100StageObby();
       buildPlayerPet(gameState.equippedPet);
       buildFriendlyAIBots();
 
